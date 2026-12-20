@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qual é a sua área?</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f3b33;--card:#fff;--ink:#14231f;--acc:#ff7a59;--bio:#3aa86b;--rad:#4a6cf7;--edf:#f2a516}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;display:flex;justify-content:center;padding:24px 16px}
+main{width:100%;max-width:680px}
+h1{font:800 clamp(32px,6vw,50px)/1.05 Fraunces,serif;margin:8px 0 12px}
+h2{font:600 24px/1.2 Fraunces,serif;margin:0 0 16px}
+.card{background:var(--card);color:var(--ink);border-radius:20px;padding:28px;box-shadow:0 20px 50px #0005}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 24px}
+.tags span{padding:6px 14px;border-radius:99px;font-weight:600;color:#fff}
+button{font:600 16px Inter,sans-serif;border:0;border-radius:14px;cursor:pointer;min-height:48px}
+.go{background:var(--acc);color:#fff;padding:14px 28px;font-size:18px}
+.go:hover{filter:brightness(1.08)}
+.opt{display:block;width:100%;text-align:left;background:#f1f5f3;color:var(--ink);padding:14px 18px;margin:10px 0;border:2px solid transparent;transition:.15s}
+.opt:hover,.opt:focus-visible{border-color:var(--acc);background:#fff4f0;outline:none}
+.bar{height:8px;background:#ffffff30;border-radius:9px;margin-bottom:18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:14px;opacity:.8;margin-bottom:6px}
+.back{background:none;color:#fff;opacity:.8;padding:0 4px}
+.res{margin:14px 0}
+.res b{display:flex;justify-content:space-between}
+.res .t{height:14px;background:#eee;border-radius:9px;overflow:hidden;margin-top:4px}
+.res .t i{display:block;height:100%;border-radius:9px;transition:width 1s}
+.info{border-left:5px solid;padding:4px 0 4px 16px;margin:22px 0}
+.info h3{margin:0 0 6px;font:600 20px Fraunces,serif}
+.info ul{margin:6px 0;padding-left:20px}
+.small{font-size:14px;opacity:.75}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+{
+const A={
+ bio:{n:'Biologia',c:'var(--bio)',
+  d:'Você é movida pela curiosidade sobre a vida: como ela funciona, de onde vem e como protegê-la.',
+  f:['Curso de ~4 anos: bacharelado (pesquisa, laboratório, meio ambiente) ou licenciatura (dar aula).','Carreiras: pesquisa e pós-graduação, análises clínicas, genética, perícia, consultoria ambiental, biotecnologia, professora.','Muita teoria: química, bioquímica, genética, estatística. Trabalho de campo e laboratório.','Registro no CRBio. O mercado premia quem se especializa (mestrado/doutorado é comum).'],
+  a:'Atenção: se você quer contato direto com paciente ou resultado rápido, a rotina de pesquisa pode frustrar.'},
+ rad:{n:'Radiologia',c:'var(--rad)',
+  d:'Você combina saúde com tecnologia: gosta de equipamentos, precisão técnica e de estar dentro do hospital.',
+  f:['Curso tecnólogo de ~3 anos (ou técnico de ~2 anos). Entrada no mercado mais rápida.','Trabalha com raio-X, tomografia, ressonância, mamografia, densitometria, radioterapia e até radiologia industrial/veterinária.','Ambiente hospitalar e clínicas, muitas vezes em plantões e escalas. Jornada legal reduzida (24h semanais) e adicional de insalubridade, por causa da radiação.','Registro no CONTER/CRTR. Muito protocolo e anatomia. Contato rápido com pacientes, inclusive casos graves.'],
+  a:'Atenção: exige estômago para trauma e urgência, rigor com segurança e aceitar plantões.'},
+ edf:{n:'Educação Física',c:'var(--edf)',
+  d:'Você é movida por gente e movimento: transformar a saúde e o corpo das pessoas, ao vivo, todo dia.',
+  f:['Curso de ~4 anos: licenciatura (escola) ou bacharelado (academia, clubes, treinamento, reabilitação).','Carreiras: personal trainer, preparação física, esporte, ginástica laboral, grupos especiais (idosos, gestantes), professora.','Anatomia, fisiologia do exercício, biomecânica e muita prática no corpo. Registro no CREF.','Pode empreender (personal, estúdio, consultoria online). A renda depende muito de construir clientela.'],
+  a:'Atenção: horários puxados (cedo e à noite) e começo de carreira que exige muita autopromoção.'}
+};
+// pesos: [bio, rad, edf]
+const Q=[
+ ['Num sábado livre, o que mais te recarrega?',[['Trilha, praia ou documentário sobre natureza',[3,0,1]],['Série médica ou entender como uma máquina funciona',[0,3,0]],['Treinar, dançar, jogar ou fazer algo ativo',[0,0,3]],['Ler, pesquisar algum assunto que me intrigou',[2,1,0]]]],
+ ['Qual matéria da escola você aguentaria estudar por 4 anos sem odiar?',[['Biologia e química',[3,1,0]],['Física e anatomia do corpo',[0,3,1]],['Educação física e anatomia aplicada ao movimento',[0,0,3]],['Nenhuma em especial, prefiro prática',[0,1,2]]]],
+ ['Ver sangue, fratura exposta ou alguém muito doente na sua frente:',[['Tranquilo, fico calma e ajudo',[0,3,1]],['Consigo, mas prefiro estudar isso de longe (no microscópio)',[3,1,0]],['Prefiro lidar com pessoas saudáveis querendo melhorar',[1,0,3]]]],
+ ['Que ambiente de trabalho você se imagina daqui a 10 anos?',[['Laboratório, universidade ou no campo/mata',[3,0,0]],['Hospital ou clínica de imagem',[0,3,0]],['Academia, quadra, escola ou meu próprio estúdio',[0,0,3]]]],
+ ['O que te dá mais orgulho?',[['Descobrir algo que ninguém sabia',[3,0,0]],['Fazer um trabalho técnico perfeito que ajudou num diagnóstico',[0,3,0]],['Ver uma pessoa evoluir por causa do que eu ensinei',[0,0,3]]]],
+ ['Com pessoas, você é:',[['Mais na minha, prefiro foco e concentração',[3,1,0]],['Gosto de atender, mas de forma rápida e objetiva',[0,3,1]],['Amo conversar, motivar, ficar no meio do povo',[0,0,3]]]],
+ ['Plantão noturno, fim de semana e feriado na escala:',[['Topo se o salário e a folga compensarem',[0,3,1]],['De jeito nenhum, quero rotina mais previsível',[2,0,1]],['Acordar 5h pra dar aula/treino eu encaro',[0,0,3]]]],
+ ['Quanto tempo você topa estudar antes de estar ganhando bem?',[['Quero trabalhar logo (2 a 3 anos)',[0,3,1]],['4 anos e já começar a atuar',[1,0,3]],['Faço mestrado e doutorado se precisar',[3,0,0]]]],
+ ['Tecnologia e aparelhos complexos (computador, máquina, software):',[['Adoro mexer e entender os botões',[1,3,0]],['Uso o necessário, gosto mais do conteúdo',[2,0,1]],['Prefiro o corpo como ferramenta',[0,0,3]]]],
+ ['Sua relação com seu próprio corpo e exercício:',[['É parte da minha identidade, treino e amo',[0,0,3]],['Faço porque faz bem, mas não é paixão',[1,1,1]],['Não é muito minha praia',[2,2,0]]]],
+ ['Qual problema do mundo mais te incomoda?',[['Destruição ambiental, extinção, doenças sem cura',[3,0,0]],['Gente morrendo por falta de diagnóstico a tempo',[0,3,0]],['Sedentarismo, obesidade, crianças sem esporte',[0,0,3]]]],
+ ['Que tipo de tarefa você faz bem sem se cansar?',[['Analisar dados, observar detalhes, ter paciência',[3,1,0]],['Seguir protocolo à risca, com precisão e segurança',[1,3,0]],['Improvisar, animar, adaptar na hora',[0,0,3]]]],
+ ['Uma frase que você diria:',[['"Por que isso acontece?"',[3,0,0]],['"Deixa que eu resolvo, sei como faz."',[0,3,1]],['"Bora! Você consegue!"',[0,0,3]]]],
+ ['Ganhar dinheiro, pra você, é melhor assim:',[['Salário fixo e estável (concurso, CLT)',[1,3,0]],['Empreender e escalar minha marca pessoal',[0,0,3]],['Bolsa/pesquisa agora, carreira acadêmica depois',[3,0,0]]]],
+ ['Pergunta matadora: se TODAS pagassem igual, qual você escolheria agora, sem pensar?',[['Biologia',[4,0,0]],['Radiologia',[0,4,0]],['Educação Física',[0,0,4]]]]
+];
+const app=document.getElementById('app');
+let i=0,ans=[];
+const tag=k=>`<span style="background:${A[k].c}">${A[k].n}</span>`;
+function home(){
+ app.innerHTML=`<h1>Biologia, Radiologia ou Educação Física?</h1>
+ <p>${Q.length} perguntas rápidas e honestas pra descobrir onde você se encaixa. Não tem resposta certa: responda pelo que você é, não pelo que acha que deveria ser.</p>
+ <div class="tags">${Object.keys(A).map(tag).join('')}</div>
+ <button class="go" id="s">Começar</button>`;
+ document.getElementById('s').onclick=()=>{i=0;ans=[];q()};
+}
+function q(){
+ const [t,o]=Q[i];
+ app.innerHTML=`<div class="meta"><button class="back" id="b">${i?'← Voltar':''}</button><span>${i+1} de ${Q.length}</span></div>
+ <div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
+ <div class="card"><h2>${t}</h2>${o.map((x,j)=>`<button class="opt" data-j="${j}">${x[0]}</button>`).join('')}</div>`;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.j;i++;i<Q.length?q():res()});
+ document.getElementById('b').onclick=()=>{if(i){i--;q()}};
+}
+function res(){
+ const s=[0,0,0];
+ ans.forEach((j,k)=>Q[k][1][j][1].forEach((v,x)=>s[x]+=v));
+ const keys=['bio','rad','edf'],tot=s.reduce((a,b)=>a+b,0)||1;
+ const r=keys.map((k,x)=>({k,p:Math.round(s[x]/tot*100)})).sort((a,b)=>b.p-a.p);
+ const top=A[r[0].k],gap=r[0].p-r[1].p;
+ app.innerHTML=`<h1>Você combina com ${top.n}</h1>
+ <p>${gap<8?`Foi apertado com ${A[r[1].k].n}. Vale visitar as duas faculdades e conversar com profissionais antes de decidir.`:top.d}</p>
+ <div class="card">
+ ${r.map(x=>`<div class="res"><b><span>${A[x.k].n}</span><span>${x.p}%</span></b><div class="t"><i style="width:0;background:${A[x.k].c}" data-w="${x.p}"></i></div></div>`).join('')}
+ ${r.map(x=>{const a=A[x.k];return `<div class="info" style="border-color:${a.c}"><h3>${a.n}</h3><ul>${a.f.map(f=>`<li>${f}</li>`).join('')}</ul><p class="small">${a.a}</p></div>`}).join('')}
+ <p><b>Próximo passo:</b> passe um dia acompanhando um profissional da área que ganhou. Nenhum teste substitui ver a rotina de perto.</p>
+ <button class="go" id="r">Refazer o teste</button>
+ </div>`;
+ requestAnimationFrame(()=>app.querySelectorAll('.t i').forEach(e=>e.style.width=e.dataset.w+'%'));
+ document.getElementById('r').onclick=home;
+}
+home();
+}
+</script>
+</body>
+</html>
